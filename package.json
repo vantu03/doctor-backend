@@ -1,0 +1,35 @@
+{
+  "name": "doctor-backend",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [
+    "doctor",
+    "zalo",
+    "backend"
+  ],
+  "homepage": "https://github.com/vantu03/doctor-backend#readme",
+  "bugs": {
+    "url": "https://github.com/vantu03/doctor-backend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/vantu03/doctor-backend.git"
+  },
+  "license": "ISC",
+  "author": "vantu",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon --exec ts-node ./src/index.ts"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
