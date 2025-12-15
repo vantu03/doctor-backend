@@ -1,8 +1,8 @@
 import express from "express";
 import cors from "cors";
 import pool from "../database.ts";
-import { CODES, sendSuccess, sendError } from "../types/ApiResponse.ts";
-import { requireUserId } from "../requires.ts";
+import { CODES, sendSuccess, sendError } from "../types/response.ts";
+import { requireAuth } from "../requires.ts";
 
 const services = express.Router();
 services.use(cors());

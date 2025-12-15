@@ -1,13 +1,13 @@
 import express from "express";
 import cors from 'cors';
-import  { CODES, sendError, sendSuccess } from "../types/ApiResponse.ts";
-import { requireUserId } from "../requires.ts";
+import  { CODES, sendError, sendSuccess } from "../types/response.ts";
+import { requireAuth } from "../requires.ts";
 import pool from "../database.ts";
 const bookings = express.Router();
 bookings.use(cors());
 
 
-bookings.post("/", requireUserId, async (req: any, res) => {
+bookings.post("/", requireAuth, async (req: any, res) => {
   try {
     const { patientName, symptoms, images, description, department, doctor, slot } = req.body;
 
@@ -60,7 +60,7 @@ bookings.post("/", requireUserId, async (req: any, res) => {
     return sendError({ res, code: CODES.UNKNOWN_ERROR });
   }
 });
-bookings.get("/historys", requireUserId, async (req: any, res) => {
+bookings.get("/historys", requireAuth, async (req: any, res) => {
   try {
     const user_id = req.userId;
 
@@ -70,6 +70,7 @@ bookings.get("/historys", requireUserId, async (req: any, res) => {
         user_id,
         department_id,
         doctor_id,
+        patient_name,
         symptoms,
         images,
         description,

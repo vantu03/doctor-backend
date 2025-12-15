@@ -1,6 +1,6 @@
 import express from "express";
 import cors from 'cors';
-import  { CODES, sendError, sendSuccess } from "../types/ApiResponse.ts";
+import  { CODES, sendError, sendSuccess } from "../types/response.ts";
 import pool from "../database.ts";
 
 const doctors = express.Router();
@@ -32,6 +32,7 @@ doctors.get("/departments", async (req, res) => {
         return sendError({ res, code: CODES.DB_ERROR });
     }
 });
+
 
 
 export default doctors;

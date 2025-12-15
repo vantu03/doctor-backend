@@ -12,6 +12,7 @@ export const CODES = {
     VALIDATION_ERROR: 2001,
     MISSING_FIELD: 2002,
     INVALID_FORMAT: 2003,
+    NOT_FOUND: 2004,
 
     // User
     USER_NOT_FOUND: 3001,
@@ -52,6 +53,7 @@ const ERROR_MESSAGES: Record<number, string> = {
     [CODES.VALIDATION_ERROR]: "Validation error",
     [CODES.MISSING_FIELD]: "Missing required field",
     [CODES.INVALID_FORMAT]: "Invalid data format",
+    [CODES.NOT_FOUND]: "Not found",
 
     // User 
     [CODES.USER_NOT_FOUND]: "User not found",
@@ -90,9 +92,11 @@ const ERROR_HTTP_STATUS: Record<number, number> = {
     [CODES.VALIDATION_ERROR]: 400,
     [CODES.MISSING_FIELD]: 400,
     [CODES.INVALID_FORMAT]: 400,
+    [CODES.NOT_FOUND]: 404,
+
 
     // User
-    [CODES.USER_NOT_FOUND]: 404,
+    [CODES.USER_NOT_FOUND]: 401,
     [CODES.USER_ALREADY_EXISTS]: 409,
     [CODES.USER_INACTIVE]: 403,
 

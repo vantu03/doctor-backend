@@ -1,8 +1,7 @@
-
 import pool from "./database.ts";
-import { CODES, sendError } from "./types/ApiResponse.ts";
+import { CODES, sendError } from "./types/response.ts";
 
-export const requireUserId = async (req: any, res: any, next: any) => {
+export const requireAuth = async (req: any, res: any, next: any) => {
     try {
         const authHeader = req.headers["authorization"];
 
@@ -12,20 +11,35 @@ export const requireUserId = async (req: any, res: any, next: any) => {
 
         const token = authHeader.split(" ")[1];
 
-        const [rows]: any = await pool.query(
+        const [session]: any = await pool.query(
             `SELECT user_id 
-             FROM user_session 
+             FROM user_sessions 
              WHERE auth_token = ?
                AND expires_at > NOW()
              LIMIT 1`,
             [token]
         );
 
-        if (rows.length === 0) {
+        if (session.length === 0) {
             return sendError({ res, code: CODES.INVALID_TOKEN });
         }
 
-        req.userId = rows[0].user_id;
+        const userId = session[0].user_id;
+
+        const [rows]: any = await pool.query(
+            `SELECT id, name, role 
+             FROM users 
+             WHERE id = ?
+             LIMIT 1`,
+            [userId]
+        );
+
+        if (rows.length === 0) {
+            return sendError({ res, code: CODES.UNAUTHORIZED });
+        }
+
+        req.user = rows[0];
+        req.userId = rows[0].id;
 
         next();
 
@@ -33,4 +47,18 @@ export const requireUserId = async (req: any, res: any, next: any) => {
         console.error(err);
         return sendError({ res, code: CODES.UNKNOWN_ERROR });
     }
+};
+
+export const requireRole = (roles: string[]) => {
+    return (req: any, res: any, next: any) => {
+        if (!req.user) {
+            return sendError({ res, code: CODES.UNAUTHORIZED });
+        }
+
+        if (!roles.includes(req.user.role)) {
+            return sendError({res, code: CODES.FORBIDDEN, });
+        }
+
+        next();
+    };
 };

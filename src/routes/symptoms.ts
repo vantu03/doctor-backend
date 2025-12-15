@@ -1,6 +1,6 @@
 import express from "express";
 import cors from 'cors';
-import  { CODES, sendError, sendSuccess } from "../types/ApiResponse.ts";
+import  { CODES, sendError, sendSuccess } from "../types/response.ts";
 import pool from "../database.ts";
 
 const symptoms = express.Router();
